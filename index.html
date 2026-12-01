@@ -279,6 +279,17 @@
       <span>[M] MUTE</span>
     </div>
 
+    <details class="brutal-soft max-w-md bg-slate-900/80 px-4 text-sm text-slate-300">
+      <summary class="cursor-pointer py-2 font-bold focus-visible:outline-2 focus-visible:outline-accent">
+        업데이트 내역 · <time datetime="2026-12-02">2026.12.02</time>
+      </summary>
+      <ul class="pb-3 pl-5 list-disc space-y-1">
+        <li>첫 화면에서 마지막 업데이트 날짜와 내역을 볼 수 있어요.</li>
+        <li>키보드로 시간 버튼을 선택한 뒤 스페이스 키를 누르면 그 시간이 설정돼요.</li>
+        <li><time datetime="2026-05-14">2026.05.14</time> · 타이머 화면과 조작 버튼을 다듬었어요.</li>
+      </ul>
+    </details>
+
     <div class="text-[10px] sm:text-xs text-slate-600">
       © 2026 무궁무진클래스 · 용쌤 ·
       <a href="https://mumuclass.kr" target="_blank" rel="noopener" class="text-accent/70 hover:text-accent underline">mumuclass.kr</a>
@@ -578,7 +589,11 @@
 
       document.addEventListener('keydown', (e) => {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-        if (e.code === 'Space') { e.preventDefault(); startOrPause(); }
+        if (e.code === 'Space') {
+          if (e.target instanceof Element && e.target.closest('button, summary, a[href]')) return;
+          e.preventDefault();
+          startOrPause();
+        }
         else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); reset(); }
         else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
         else if (e.key === '+' || e.key === '=') { e.preventDefault(); addOneMinute(); }
